@@ -29,12 +29,18 @@ No missing values, which made things easier for a first project.
 
 Fixed it using `class_weight='balanced'` in LogisticRegression, which bumped recall for the "died" class up to 45% and accuracy to 74%. Still not great but way better than before.
 
+7. Also tried a Decision Tree just to compare, with and without class balancing
+
 ## Results
 
-| | Before | After (balanced) |
-|---|---|---|
-| Accuracy | 67% | 74% |
-| Recall (died class) | 10% | 45% |
+| Metric | Logistic (basic) | Logistic (balanced) | Decision Tree (basic) | Decision Tree (balanced) |
+|---|---|---|---|---|
+| Accuracy | 67% | **74%** | 64% | 64% |
+| Precision (died) | 0.50 | **0.64** | 0.40 | 0.43 |
+| Recall (died) | 0.10 | **0.45** | 0.20 | 0.30 |
+| F1-score (died) | 0.17 | **0.53** | 0.27 | 0.35 |
+
+Balanced Logistic Regression won across every metric. Decision Tree improved with balancing too but still couldn't beat it. Kind of surprising since I expected the "fancier" model to do better, but I guess on a small clean dataset like this a simpler model just generalizes better.
 
 ## What I learned
 
@@ -42,6 +48,7 @@ Fixed it using `class_weight='balanced'` in LogisticRegression, which bumped rec
 - Always check the confusion matrix, not just one score
 - `nodes` was by far the strongest predictor, age and year didn't matter much
 - Data cleaning and understanding your data matters more than jumping straight to modeling
+- A more complex model isn't automatically a better model — you have to actually test and compare
 
 ## Tools
 
@@ -49,4 +56,6 @@ Python, pandas, matplotlib, scikit-learn, VS Code + Jupyter
 
 ## Next steps
 
-Want to try a few other models (Decision Tree, KNN) and see if they do better on the minority class. Also planning to try a bigger/messier dataset next since this one was pretty clean.
+- Try KNN or Random Forest and see if they beat balanced Logistic Regression
+- Cross-validation instead of just one train/test split
+- Try this same workflow on a messier dataset (thinking Titanic) that actually has missing values and categorical columns to deal with
